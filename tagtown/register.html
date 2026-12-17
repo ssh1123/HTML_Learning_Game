@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="標籤小鎮：用遊戲在 10 天內學會 HTML 與 CSS">
+  <title>註冊居民｜標籤小鎮 Tag Town</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="images/logo.png" alt="標籤小鎮標誌">標籤小鎮 <small>Tag Town</small></a>
+  <button class="nav-toggle" type="button" aria-label="開啟選單">☰</button>
+  <nav class="site-nav"><a href="index.html">首頁</a><a href="curriculum.html">課程地圖</a><a href="handbook.html">標籤圖鑑</a><a href="progress.html">學習進度</a><a href="register.html">註冊居民</a><a href="about.html">關於小鎮</a></nav>
+  <a class="player-chip" id="player-chip" href="register.html">👤 訪客</a>
+</header>
+<main class="page">
+  <div class="grid-2">
+    <div>
+      <p class="eyebrow">Register</p>
+      <h1>註冊成為小鎮居民</h1>
+      <p class="lead">建立你的角色，名字會顯示在遊戲裡的頭上，選擇的顏色就是你的角色外觀。資料只存在你自己的瀏覽器中，不會送到任何伺服器。</p>
+      <form class="reg-form" id="reg-form" novalidate>
+        <fieldset>
+          <legend>角色設定</legend>
+          <div class="field">
+            <label for="name">角色名稱 *</label>
+            <input type="text" id="name" name="name" placeholder="2～12 個字，例如：標籤勇者" maxlength="12" required autofocus>
+            <span class="error" id="err-name"></span>
+          </div>
+          <div class="field">
+            <span class="label">角色外觀 *</span>
+            <div class="avatar-pick"><label><input type="radio" name="color" value="blue" checked><span class="face" style="background-image:url(images/avatar-blue.png)"></span>藍色</label><label><input type="radio" name="color" value="red"><span class="face" style="background-image:url(images/avatar-red.png)"></span>紅色</label><label><input type="radio" name="color" value="green"><span class="face" style="background-image:url(images/avatar-green.png)"></span>綠色</label><label><input type="radio" name="color" value="purple"><span class="face" style="background-image:url(images/avatar-purple.png)"></span>紫色</label></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>聯絡資料</legend>
+          <div class="field">
+            <label for="email">電子郵件 *</label>
+            <input type="email" id="email" name="email" placeholder="tag@town.com" required>
+            <span class="error" id="err-email"></span>
+          </div>
+          <div class="field">
+            <label for="sid">學號（選填）</label>
+            <input type="text" id="sid" name="sid" placeholder="例如 R12345678" autocomplete="off">
+            <span class="error" id="err-sid"></span>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>學習計畫</legend>
+          <div class="field">
+            <label for="level">目前程度 *</label>
+            <select id="level" name="level" required>
+              <option value="">請選擇</option>
+              <option value="完全新手">完全新手</option>
+              <option value="寫過一點 HTML">寫過一點 HTML</option>
+              <option value="想複習考試">想複習考試</option>
+            </select>
+            <span class="error" id="err-level"></span>
+          </div>
+          <div class="field">
+            <label for="minutes">每天學習時間：<span class="range-out" id="minutes-out"></span></label>
+            <input type="range" id="minutes" name="minutes" min="15" max="120" step="15" value="30">
+          </div>
+          <div class="field">
+            <label for="start">開始日期 *</label>
+            <input type="date" id="start" name="start" required>
+            <span class="error" id="err-start"></span>
+          </div>
+          <div class="field">
+            <span class="label">學習目標 *（可複選）</span>
+            <div class="checks"><label><input type="checkbox" name="goals" value="完成期末專題"> 完成期末專題</label><label><input type="checkbox" name="goals" value="看懂網頁原始碼"> 看懂網頁原始碼</label><label><input type="checkbox" name="goals" value="做個人作品集"> 做個人作品集</label><label><input type="checkbox" name="goals" value="學好表單與表格"> 學好表單與表格</label><label><input type="checkbox" name="goals" value="學會 CSS 排版"> 學會 CSS 排版</label></div>
+            <span class="error" id="err-goals"></span>
+          </div>
+          <div class="field">
+            <label for="note">想對導師說的話</label>
+            <textarea id="note" name="note" rows="3" placeholder="例如：表格的 rowspan 一直搞不懂…"></textarea>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" name="agree" id="agree"> 我同意小鎮公約：每天按時練習，不把標籤箱丟出窗外 *</label>
+            <span class="error" id="err-agree"></span>
+          </div>
+        </fieldset>
+        <div class="btn-row" style="justify-content:flex-start">
+          <button class="btn primary" type="submit">建立角色</button>
+          <button class="btn" type="reset">清除重填</button>
+        </div>
+      </form>
+    </div>
+    <aside>
+      <div class="card result" id="reg-result">
+        <p class="eyebrow">Welcome!</p>
+        <div class="player-card">
+          <div class="big-avatar res-avatar"></div>
+          <div><h2 class="res-name" style="margin:0"></h2><p class="res-text hint"></p></div>
+        </div>
+        <div class="btn-row"><a class="btn primary" href="day1.html">進入 Day 1 ▶</a><a class="btn" href="progress.html">查看進度</a></div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3 style="margin-top:0">為什麼要註冊？</h3>
+        <ul>
+          <li>遊戲中角色頭上會顯示你的名字</li>
+          <li>學習進度頁會顯示你的學習計畫</li>
+          <li>預估 10 天課程的完成日期</li>
+          <li>全部完成後，證書上會印上你的名字</li>
+        </ul>
+        <img src="images/sample.png" alt="小鎮外的風景" width="320" height="192" style="image-rendering:pixelated;border-radius:10px">
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  標籤小鎮 Tag Town · 網頁程式設計期末專題 · <span id="footer-date"></span>
+</footer>
+<script src="js/levels.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="標籤小鎮：用遊戲在 10 天內學會 HTML 與 CSS">
+  <title>標籤圖鑑｜標籤小鎮 Tag Town</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="images/logo.png" alt="標籤小鎮標誌">標籤小鎮 <small>Tag Town</small></a>
+  <button class="nav-toggle" type="button" aria-label="開啟選單">☰</button>
+  <nav class="site-nav"><a href="index.html">首頁</a><a href="curriculum.html">課程地圖</a><a href="handbook.html">標籤圖鑑</a><a href="progress.html">學習進度</a><a href="register.html">註冊居民</a><a href="about.html">關於小鎮</a></nav>
+  <a class="player-chip" id="player-chip" href="register.html">👤 訪客</a>
+</header>
+<main class="page">
+  <p class="eyebrow">Handbook</p>
+  <h1>標籤圖鑑</h1>
+  <p class="lead">小鎮裡所有標籤箱的說明。標籤箱被放上輸送帶後，會在程式碼裡插入右欄的內容。還沒解鎖的會顯示為半透明。</p>
+  <div class="search-bar">
+    <label for="hb-search"><b>🔍 搜尋</b></label>
+    <input type="search" id="hb-search" placeholder="輸入標籤或關鍵字，例如 table、表單、顏色">
+    <span id="hb-count" class="hint"></span>
+  </div>
+  <div id="handbook"></div>
+</main>
+<footer class="site-footer">
+  標籤小鎮 Tag Town · 網頁程式設計期末專題 · <span id="footer-date"></span>
+</footer>
+<script src="js/levels.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="標籤小鎮：用遊戲在 10 天內學會 HTML 與 CSS">
+  <title>學習進度｜標籤小鎮 Tag Town</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="images/logo.png" alt="標籤小鎮標誌">標籤小鎮 <small>Tag Town</small></a>
+  <button class="nav-toggle" type="button" aria-label="開啟選單">☰</button>
+  <nav class="site-nav"><a href="index.html">首頁</a><a href="curriculum.html">課程地圖</a><a href="handbook.html">標籤圖鑑</a><a href="progress.html">學習進度</a><a href="register.html">註冊居民</a><a href="about.html">關於小鎮</a></nav>
+  <a class="player-chip" id="player-chip" href="register.html">👤 訪客</a>
+</header>
+<main class="page">
+  <p class="eyebrow">Progress</p>
+  <h1>學習進度</h1>
+  <section class="card player-card">
+    <div class="big-avatar" id="pc-avatar" role="img" aria-label="你的角色"></div>
+    <div style="flex:1">
+      <h2 style="margin:0" id="pc-name"></h2>
+      <p class="hint" id="pc-meta" style="margin:0"></p>
+      <div class="progress-track"><div class="progress-fill" id="pc-fill"></div></div>
+      <b id="pc-count"></b>
+    </div>
+  </section>
+
+  <h2>每日紀錄</h2>
+  <table class="data-table" id="progress-table">
+    <caption>完成狀態與搬運紀錄</caption>
+    <thead><tr><th>天數</th><th>主題</th><th>地圖</th><th>狀態</th><th>完成日期</th><th>搬運箱數</th></tr></thead>
+    <tbody></tbody>
+    <tfoot><tr><td colspan="5" style="text-align:right;font-weight:700">累計過關時間</td><td></td></tr></tfoot>
+  </table>
+
+  <h2>徽章收藏</h2>
+  <div class="badges" id="badges"></div>
+
+  <section class="certificate" id="certificate">
+    <img src="images/logo.png" alt="標籤小鎮標誌" width="144" height="72" style="image-rendering:pixelated">
+    <p class="eyebrow">Certificate of Completion</p>
+    <h2>結業證書</h2>
+    <p>茲證明 <b id="cert-name"></b> 完成標籤小鎮 10 天 HTML &amp; CSS 課程，<br>學會網頁骨架、文字、多媒體、超連結、清單、表格、表單與 CSS。</p>
+    <p class="hint">發證日期：<span id="cert-date"></span></p>
+  </section>
+
+  <div class="btn-row" style="justify-content:flex-start;margin-top:30px">
+    <button class="btn" id="btn-demo" type="button">展示模式</button>
+    <button class="btn warn" id="btn-reset" type="button">清除進度</button>
+  </div>
+  <p class="hint">展示模式會解鎖全部 10 天，方便老師或同學直接試玩任何一天。</p>
+</main>
+<footer class="site-footer">
+  標籤小鎮 Tag Town · 網頁程式設計期末專題 · <span id="footer-date"></span>
+</footer>
+<script src="js/levels.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="標籤小鎮：用遊戲在 10 天內學會 HTML 與 CSS">
+  <title>Day 8｜標籤小鎮 Tag Town</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="game-page" data-day="8">
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="images/logo.png" alt="標籤小鎮標誌">標籤小鎮 <small>Tag Town</small></a>
+  <button class="nav-toggle" type="button" aria-label="開啟選單">☰</button>
+  <nav class="site-nav"><a href="index.html">首頁</a><a href="curriculum.html">課程地圖</a><a href="handbook.html">標籤圖鑑</a><a href="progress.html">學習進度</a><a href="register.html">註冊居民</a><a href="about.html">關於小鎮</a></nav>
+  <a class="player-chip" id="player-chip" href="register.html">👤 訪客</a>
+</header>
+<main class="game">
+  <section class="code-pane" aria-label="程式碼區">
+    <div class="pane-head">
+      <span class="day-pill">Day 8</span>
+      <div><h1 id="level-title"></h1><p id="level-sub"></p></div>
+      <button class="btn" id="btn-lesson" type="button">📖 教學</button>
+    </div>
+    <div class="goals-box">
+      <div class="goals-top"><span>今日任務</span><span id="goal-pct"></span></div>
+      <div class="goal-track"><div id="goal-bar"></div></div>
+      <ul class="goals" id="goal-list"></ul>
+    </div>
+    <div class="editor">
+      <div class="gutter" id="gutter" aria-hidden="true"></div>
+      <textarea id="code" spellcheck="false" aria-label="HTML 程式碼編輯器"></textarea>
+      <div class="intake-flash" id="intake-flash"></div>
+    </div>
+    <div class="editor-tools">
+      <button type="button" id="btn-preview">⇅ 放大預覽</button>
+      <button type="button" id="btn-download">⬇ 下載 .html</button>
+      <button type="button" id="btn-reset">↺ 重設</button>
+      <span id="caret-info"></span>
+    </div>
+    <iframe id="preview" title="即時預覽" sandbox></iframe>
+  </section>
+  <section class="world-pane" aria-label="小鎮地圖">
+    <div class="canvas-wrap">
+      <canvas id="world" aria-label="遊戲地圖：用方向鍵移動，E 抓取標籤箱"></canvas>
+      <div id="toast" role="status"></div>
+    </div>
+    <div class="hud">
+      <span class="hud-item">手上：<b id="hud-carry">（空手）</b></span>
+      <span class="hud-item">已搬運：<b id="hud-count">0</b></span>
+      <span id="hud-hint"></span>
+      <span class="hint" style="color:#9da1cf">方向鍵/WASD · 點地面行走 · <kbd>E</kbd> 互動 · <kbd>Q</kbd> 放下</span>
+    </div>
+    <details class="tag-card">
+      <summary>📦 今日標籤卡</summary>
+      <table id="tag-table">
+        <thead><tr><th>標籤箱</th><th>用途</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
+  </section>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-card" id="modal-body"></div></div>
+<div class="lock" id="lock"><div class="modal-card" style="text-align:center">
+  <h2>🔒 Day 8 尚未解鎖</h2>
+  <p id="lock-text"></p>
+  <div class="btn-row"><a class="btn primary" id="lock-link" href="#">回到前一天</a><a class="btn" href="curriculum.html">課程地圖</a></div>
+  <p class="hint">想直接試玩？到「學習進度」頁開啟展示模式。</p>
+</div></div>
+<footer class="site-footer">
+  標籤小鎮 Tag Town · 網頁程式設計期末專題 · <span id="footer-date"></span>
+</footer>
+<script src="js/levels.js"></script>
+<script src="js/common.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

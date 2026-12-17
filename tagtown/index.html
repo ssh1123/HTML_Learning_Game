@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="標籤小鎮：用遊戲在 10 天內學會 HTML 與 CSS">
+  <title>首頁｜標籤小鎮 Tag Town</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="images/logo.png" alt="標籤小鎮標誌">標籤小鎮 <small>Tag Town</small></a>
+  <button class="nav-toggle" type="button" aria-label="開啟選單">☰</button>
+  <nav class="site-nav"><a href="index.html">首頁</a><a href="curriculum.html">課程地圖</a><a href="handbook.html">標籤圖鑑</a><a href="progress.html">學習進度</a><a href="register.html">註冊居民</a><a href="about.html">關於小鎮</a></nav>
+  <a class="player-chip" id="player-chip" href="register.html">👤 訪客</a>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow" style="color:var(--yellow)">Game-based Learning · HTML &amp; CSS</p>
+      <h1>搬一搬標籤箱，<br><span>10 天</span>學會做網頁</h1>
+      <p>在像素小鎮裡走來走去，抓起 <code>&lt;h1&gt;</code>、<code>&lt;table&gt;</code>、<code>&lt;form&gt;</code> 標籤箱丟上輸送帶，它們就會出現在畫面左邊的程式碼裡。每天一張新地圖、一位導師、一組新標籤。</p>
+      <div class="btn-row">
+        <a class="btn primary" href="day1.html">開始 Day 1 ▶</a>
+        <a class="btn" href="register.html">建立角色</a>
+      </div>
+      <div class="today-box" id="today-box">載入今天的任務中…</div>
+    </div>
+    <img class="hero-shot" src="images/hero.png" alt="標籤小鎮的遊戲畫面：左邊是程式碼，右邊是像素地圖與輸送帶" width="1280" height="640">
+  </div>
+</section>
+<main class="page">
+  <section class="grid-3">
+    <article class="card feature">
+      <img src="images/crate.png" alt="標籤箱">
+      <h3>抓取標籤箱</h3>
+      <p>每個木箱都是一個 HTML 標籤或 CSS 屬性。走過去按 <kbd>E</kbd> 抓起來，就像在 Gather Town 裡拿東西。</p>
+    </article>
+    <article class="card feature">
+      <img src="images/mentor.png" alt="導師小標">
+      <h3>每日導師教學</h3>
+      <p>每天的地圖都有導師「小標」，跟他說話就能聽到當天的重點，內容對應課程 CH1 ～ CH6。</p>
+    </article>
+    <article class="card feature">
+      <img src="images/badge.png" alt="完成徽章">
+      <h3>解鎖與徽章</h3>
+      <p>完成當天任務就能拿到徽章，並解鎖隔天的新標籤箱。10 天全破還有結業證書！</p>
+    </article>
+  </section>
+
+  <h2>怎麼玩？</h2>
+  <table class="data-table steps-table">
+    <caption>四個步驟完成每日任務</caption>
+    <thead><tr><th>步驟</th><th>動作</th><th>操作方式</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>聽導師講解今天的標籤</td><td>走到導師旁邊按 <kbd>E</kbd>，或點左上「教學」按鈕</td></tr>
+      <tr><td>2</td><td>在左側程式碼點一下，設定插入點</td><td>黃色的行號就是標籤箱會插入的位置</td></tr>
+      <tr><td>3</td><td>抓標籤箱、放上輸送帶</td><td>方向鍵 / WASD 或滑鼠點地面移動，<kbd>E</kbd> 抓取與放下</td></tr>
+      <tr><td>4</td><td>補上文字，完成任務清單</td><td>直接在左側打字修改，下方即時預覽，全部打勾就過關</td></tr>
+    </tbody>
+  </table>
+</main>
+<footer class="site-footer">
+  標籤小鎮 Tag Town · 網頁程式設計期末專題 · <span id="footer-date"></span>
+</footer>
+<script src="js/levels.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

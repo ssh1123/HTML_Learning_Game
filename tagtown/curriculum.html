@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="標籤小鎮：用遊戲在 10 天內學會 HTML 與 CSS">
+  <title>課程地圖｜標籤小鎮 Tag Town</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="images/logo.png" alt="標籤小鎮標誌">標籤小鎮 <small>Tag Town</small></a>
+  <button class="nav-toggle" type="button" aria-label="開啟選單">☰</button>
+  <nav class="site-nav"><a href="index.html">首頁</a><a href="curriculum.html">課程地圖</a><a href="handbook.html">標籤圖鑑</a><a href="progress.html">學習進度</a><a href="register.html">註冊居民</a><a href="about.html">關於小鎮</a></nav>
+  <a class="player-chip" id="player-chip" href="register.html">👤 訪客</a>
+</header>
+<main class="page">
+  <p class="eyebrow">Curriculum</p>
+  <h1>10 天課程地圖</h1>
+  <p class="lead">每天一張地圖，從最基本的文件骨架一路走到 CSS 美化。完成前一天，才會解鎖下一天的標籤箱。</p>
+  <div class="day-cards" id="day-cards"></div>
+  <h2>每日課表</h2>
+  <table class="data-table" id="curriculum-table">
+    <caption>關卡、主題與對應章節</caption>
+    <thead><tr><th>天數</th><th>地圖</th><th>主題</th><th>課程章節</th><th>解鎖標籤</th><th>狀態</th></tr></thead>
+    <tbody><tr data-day="1"><td><a href="day1.html">Day 1</a></td><td>入口大廳</td><td>HTML 文件骨架</td><td>CH1、CH2-1</td><td><code>&lt;!DOCTYPE&gt; &lt;html&gt; &lt;head&gt; &lt;meta&gt; &lt;title&gt; &lt;body&gt;</code></td><td><span class="status">—</span></td></tr><tr data-day="2"><td><a href="day2.html">Day 2</a></td><td>文字教室</td><td>文字段落與標題</td><td>CH2-2</td><td><code>&lt;h1&gt;~&lt;h3&gt; &lt;p&gt; &lt;br&gt; &lt;hr&gt; 註解</code></td><td><span class="status">—</span></td></tr><tr data-day="3"><td><a href="day3.html">Day 3</a></td><td>印刷工坊</td><td>強調文字與特殊字元</td><td>CH2-3</td><td><code>&lt;strong&gt; &lt;em&gt; &lt;mark&gt; &lt;b&gt; &lt;i&gt; &lt;u&gt; &lt;code&gt; &lt;pre&gt; &amp;lt;</code></td><td><span class="status">—</span></td></tr><tr data-day="4"><td><a href="day4.html">Day 4</a></td><td>城鎮廣場</td><td>文件的組織架構</td><td>CH2-4</td><td><code>&lt;header&gt; &lt;nav&gt; &lt;article&gt; &lt;section&gt; &lt;aside&gt; &lt;footer&gt;</code></td><td><span class="status">—</span></td></tr><tr data-day="5"><td><a href="day5.html">Day 5</a></td><td>小鎮美術館</td><td>圖片與多媒體</td><td>CH3-1～3-3</td><td><code>&lt;img&gt; width/height &lt;audio&gt; &lt;video&gt; &lt;figure&gt;</code></td><td><span class="status">—</span></td></tr><tr data-day="6"><td><a href="day6.html">Day 6</a></td><td>傳送門車站</td><td>超連結</td><td>CH3-4</td><td><code>&lt;a&gt; target id #錨點 download</code></td><td><span class="status">—</span></td></tr><tr data-day="7"><td><a href="day7.html">Day 7</a></td><td>清單市集</td><td>清單</td><td>CH4-1</td><td><code>&lt;ul&gt; &lt;ol&gt; &lt;li&gt; start reversed</code></td><td><span class="status">—</span></td></tr><tr data-day="8"><td><a href="day8.html">Day 8</a></td><td>表格圖書館</td><td>表格</td><td>CH4-2～4-3</td><td><code>&lt;table&gt; &lt;caption&gt; &lt;tr&gt; &lt;th&gt; &lt;td&gt; colspan rowspan</code></td><td><span class="status">—</span></td></tr><tr data-day="9"><td><a href="day9.html">Day 9</a></td><td>表單郵局</td><td>表單與內嵌窗格</td><td>CH5</td><td><code>&lt;form&gt; &lt;input&gt; &lt;label&gt; &lt;select&gt; &lt;textarea&gt; &lt;fieldset&gt; &lt;iframe&gt;</code></td><td><span class="status">—</span></td></tr><tr data-day="10"><td><a href="day10.html">Day 10</a></td><td>CSS 設計工作室</td><td>使用 CSS 妝點網頁</td><td>CH6</td><td><code>&lt;style&gt; &lt;link&gt; 選擇器 color font background</code></td><td><span class="status">—</span></td></tr></tbody>
+  </table>
+  <p class="hint">建議每天花 30～60 分鐘，第 8～10 天的內容較多，可以分兩天完成。</p>
+</main>
+<footer class="site-footer">
+  標籤小鎮 Tag Town · 網頁程式設計期末專題 · <span id="footer-date"></span>
+</footer>
+<script src="js/levels.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>
