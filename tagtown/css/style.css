@@ -258,3 +258,84 @@ body.game-page .site-footer { padding: 6px; font-size: .78rem; }
   .code-pane { min-height: 80vh; order: 2; }
   .canvas-wrap { max-width: 100%; }
 }
+
+/* =========================================================
+   標籤教學預覽（preview.js）
+   ========================================================= */
+/* 語法上色 */
+.hl-tag { color: #ff7aa8; }
+.hl-attr { color: #ffd166; }
+.hl-str { color: #8ff0c0; }
+.hl-com { color: #6c70a8; font-style: italic; }
+.hl-doc { color: #9da1cf; }
+.hl-ent { color: #7fd1ff; }
+.hl-prop { color: #7fd1ff; }
+.hl-sel { color: #ffb86b; }
+
+/* 程式碼 ↔ 執行結果 */
+.tp-player { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-height: 0; }
+.tp-code, .tp-run { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.tp-label { font-size: .72rem; font-weight: 800; letter-spacing: 1px; color: #9da1cf; margin-bottom: 4px; }
+.tp-code pre {
+  flex: 1; margin: 0; min-height: 0; overflow: auto; background: #0f1024; color: #e6e6f5;
+  border: 2px solid #000; border-radius: 8px; padding: 10px 12px; font: 12.5px/1.6 var(--mono); white-space: pre-wrap; word-break: break-word;
+}
+.tp-code code { background: none; color: inherit; padding: 0; font-size: inherit; }
+.tp-caret { display: inline-block; width: 7px; height: 1.1em; background: var(--yellow); vertical-align: text-bottom; animation: tp-blink 1s steps(1) infinite; }
+.tp-caret:not(.done) { animation: none; }
+@keyframes tp-blink { 50% { opacity: 0; } }
+.tp-browser { display: flex; align-items: center; gap: 8px; background: #e9e6f3; border: 2px solid #000; border-bottom: 0; border-radius: 8px 8px 0 0; padding: 4px 8px; }
+.tp-dots i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e05a5a; margin-right: 3px; }
+.tp-dots i:nth-child(2) { background: #f6c945; } .tp-dots i:nth-child(3) { background: #4fbf7a; }
+.tp-tab { font-size: .75rem; background: #fff; border-radius: 6px 6px 0 0; padding: 1px 12px; color: #333; max-width: 70%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tp-run iframe { flex: 1; min-height: 0; width: 100%; background: #fff; border: 2px solid #000; border-radius: 0 0 8px 8px; }
+
+/* 遊戲中的浮動卡片 */
+.tp-card {
+  position: absolute; left: 3%; right: 3%; top: 3%; height: 47%; z-index: 5;
+  display: grid; grid-template-rows: auto 1fr auto; gap: 8px;
+  background: rgba(24, 26, 51, .97); color: #fff; border: 3px solid var(--ink); border-radius: 14px;
+  box-shadow: 0 0 0 2px var(--purple), 6px 6px 0 rgba(0,0,0,.35); padding: 10px 12px;
+  opacity: 0; transform: translateY(-8px) scale(.98); pointer-events: none; transition: opacity .18s, transform .18s;
+}
+.tp-card.at-bottom { top: auto; bottom: 3%; transform: translateY(8px) scale(.98); }
+.tp-card.show { opacity: 1; transform: none; }
+.tp-card.show .tp-btn, .tp-card.show .tp-more, .tp-card.show iframe { pointer-events: auto; }
+.tp-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.tp-name { font: 800 .95rem var(--mono); background: var(--purple); border-radius: 7px; padding: 1px 10px; white-space: nowrap; }
+.tp-desc { color: #cfd2f5; font-size: .88rem; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tp-btn { font: inherit; font-size: .78rem; background: var(--navy-2); color: #fff; border: 1px solid #4a4f8a; border-radius: 7px; padding: 2px 9px; cursor: pointer; }
+.tp-btn:hover { background: var(--navy-3); }
+.tp-card .tp-body { min-height: 0; }
+.tp-foot { display: flex; align-items: center; gap: 12px; }
+.tp-say { margin: 0; flex: 1; font-size: .85rem; line-height: 1.5; color: #e6e6f5; }
+.tp-more { font: inherit; font-weight: 800; font-size: .85rem; white-space: nowrap; background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); border-radius: 9px; padding: 4px 12px; cursor: pointer; box-shadow: 2px 2px 0 #000; }
+.tp-more:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 #000; }
+.tp-more kbd { font-size: .7rem; padding: 0 4px; border-bottom-width: 2px; }
+#btn-autoprev.off { background: #4a4f6a; }
+
+/* 閱讀更多 */
+.tp-modal { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(15,16,36,.72); }
+.tp-modal.open { display: flex; }
+.tp-sheet { position: relative; width: 100%; max-width: 860px; max-height: 92vh; overflow: auto; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 8px 8px 0 var(--purple); padding: 24px 28px; }
+.tp-x { position: absolute; top: 12px; right: 14px; font-size: 1.1rem; background: #fff; border: 2px solid var(--ink); border-radius: 8px; width: 34px; height: 34px; cursor: pointer; }
+.tp-title { margin: 4px 0 14px; font-size: 1.35rem; }
+.tp-title code { font-size: 1.1rem; }
+.tp-big { height: 280px; background: var(--navy); border-radius: 12px; padding: 10px; }
+.tp-tools { display: flex; gap: 10px; margin: 12px 0 4px; }
+.tp-tools .btn { padding: 4px 12px; font-size: .88rem; }
+.tp-sheet h3 { margin: 18px 0 4px; font-size: 1.05rem; }
+.tp-sheet ul { margin: 4px 0; padding-left: 22px; }
+.tp-attrs { margin-top: 6px; }
+.tp-chip { font: 700 .85rem var(--mono); background: #efeafc; color: #4a3cc0; border: 2px solid #c9bff5; border-radius: 8px; padding: 2px 10px; margin: 0 6px 6px 0; cursor: pointer; }
+.tp-chip:hover { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+/* 圖鑑中被連到的那一列 */
+.data-table tr.flash td { animation: row-flash 2.4s ease-out; }
+@keyframes row-flash { 0%, 40% { background: #ffe79a; } 100% { background: transparent; } }
+
+@media (max-width: 900px) {
+  .tp-card { height: 70%; }
+  .tp-player { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .tp-big { height: 420px; }
+}

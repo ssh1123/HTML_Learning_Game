@@ -187,13 +187,19 @@
   var KEYMAP = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
   function typing(e) { var t = e.target; return t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.isContentEditable); }
   document.addEventListener('keydown', function (e) {
-    if (typing(e) || modalOpen()) return;
+    if (typing(e) || modalOpen() || TagPreview.isMoreOpen()) return;
     var d = KEYMAP[e.code];
     if (d) {
       e.preventDefault(); me.path = []; me.pending = null;
       if (keysDown.indexOf(d) < 0) keysDown.push(d);
     } else if (e.code === 'KeyE' || e.code === 'Space' || e.code === 'Enter') {
       e.preventDefault(); interact(currentTarget());
+    } else if (e.code === 'KeyR') {
+      var rt = card.tag || nearbyTag();
+      if (rt) { e.preventDefault(); card.hide(); TagPreview.openMore(rt, function () { canvas.focus(); }); }
+      else toast('站到標籤箱旁邊，再按 R 閱讀說明');
+    } else if (e.code === 'KeyP') {
+      setAutoPreview(!autoPreview);
     } else if (e.code === 'KeyQ') {
       if (me.carry) { toast('放回 ' + TAGS[me.carry].label); me.carry = null; }
     }
@@ -254,6 +260,7 @@
       it.x -= dt * 2.2;
       if (it.x <= -0.2) { beltItems.splice(i, 1); deliver(it.tag); }
     }
+    updatePreview(dt);
     particles.forEach(function (p) { p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 120 * dt; });
     particles = particles.filter(function (p) { return p.life > 0; });
     updateHud();
@@ -408,6 +415,45 @@
     requestAnimationFrame(loop);
   }
 
+  /* ---------------- 標籤教學預覽卡（靠近箱子時跳出） ---------------- */
+  var card = new TagPreview.Card(document.querySelector('.canvas-wrap'), { onMoreClose: function () { canvas.focus(); } });
+  var autoPreview = true, stillT = 0;
+  try { autoPreview = localStorage.getItem('tagtown-autopreview') !== 'off'; } catch (e) {}
+  var apBtn = $('btn-autoprev');
+  function setAutoPreview(on) {
+    autoPreview = on;
+    try { localStorage.setItem('tagtown-autopreview', on ? 'on' : 'off'); } catch (e) {}
+    apBtn.textContent = on ? '👁 自動預覽：開' : '👁 自動預覽：關';
+    apBtn.classList.toggle('off', !on);
+    if (!on) card.hide();
+    toast(on ? '靠近標籤箱時會跳出教學預覽' : '已關閉自動預覽（站在箱子旁按 R 仍可閱讀說明）');
+  }
+  apBtn.textContent = autoPreview ? '👁 自動預覽：開' : '👁 自動預覽：關';
+  apBtn.classList.toggle('off', !autoPreview);
+  apBtn.addEventListener('click', function () { setAutoPreview(!autoPreview); canvas.focus(); });
+
+  /* 面前的箱子優先，其次是周圍 8 格內的箱子 */
+  function nearbyTag() {
+    var v = DIRV[me.dir], f = crates[key(me.tx + v[0], me.ty + v[1])];
+    if (f) return f;
+    for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+      var c = crates[key(me.tx + dx, me.ty + dy)];
+      if (c) return c;
+    }
+    return null;
+  }
+  function updatePreview(dt) {
+    var still = !me.moving && !me.path.length && !keysDown.length;
+    stillT = still ? stillT + dt : 0;
+    var near = nearbyTag();
+    if (!near) card.forget();
+    if (autoPreview && near && stillT > 0.2 && !modalOpen() && !TagPreview.isMoreOpen()) {
+      card.show(near, me.ty <= 5 ? 'bottom' : 'top');
+    } else if (!still || !near) {
+      card.hide();
+    }
+  }
+
   /* ---------------- HUD ---------------- */
   var hudHint = $('hud-hint'), hudCarry = $('hud-carry'), hudCount = $('hud-count');
   var lastHint = '';
@@ -551,7 +597,7 @@
      ========================================================= */
   var modal = $('modal'), modalBody = $('modal-body');
   function modalOpen() { return modal.classList.contains('open'); }
-  function openModal(html) { modalBody.innerHTML = html; modal.classList.add('open'); var b = modal.querySelector('[data-close]'); if (b) b.focus(); }
+  function openModal(html) { card.hide(); modalBody.innerHTML = html; modal.classList.add('open'); var b = modal.querySelector('[data-close]'); if (b) b.focus(); }
   function closeModal() { modal.classList.remove('open'); canvas.focus(); }
   modal.addEventListener('click', function (e) { if (e.target === modal || e.target.hasAttribute('data-close')) closeModal(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modalOpen()) closeModal(); });
@@ -562,7 +608,7 @@
       '<div class="lesson-head"><img src="images/mentor.png" alt="導師小標" width="64" height="64"><div><p class="eyebrow">Day ' + DAY + ' · ' + LV.chapter + '</p><h2>' + LV.title + '</h2></div></div>' +
       LV.lesson.map(function (p) { return '<p>' + p + '</p>'; }).join('') +
       '<p class="new-tags">今天解鎖的標籤箱：' + newTags + '</p>' +
-      '<p class="howto">操作：方向鍵 / WASD 或點擊地面移動 · <kbd>E</kbd> 抓取／放上輸送帶 · <kbd>Q</kbd> 放下 · 也可以直接點左邊的程式碼修改，點一下設定插入點</p>' +
+      '<p class="howto">操作：方向鍵 / WASD 或點擊地面移動 · <kbd>E</kbd> 抓取／放上輸送帶 · <kbd>Q</kbd> 放下 · 站在箱子旁會跳出教學預覽，<kbd>R</kbd> 閱讀更多、<kbd>P</kbd> 開關預覽 · 也可以直接點左邊的程式碼修改，點一下設定插入點</p>' +
       '<button class="btn primary" data-close>開始動手做 ▶</button>');
     try { localStorage.setItem('tagtown-seen-' + DAY, '1'); } catch (e) {}
   }

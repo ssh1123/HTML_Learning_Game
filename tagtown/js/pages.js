@@ -61,12 +61,13 @@ function handbook() {
     var unlocked = TT.isUnlocked(L.day);
     html += '<section class="hb-section' + (unlocked ? '' : ' locked') + '" data-day="' + L.day + '">' +
       '<h2>Day ' + L.day + '｜' + L.title + ' <small class="lock-note">' + L.chapter + (unlocked ? '' : '　🔒 尚未解鎖') + '</small></h2>' +
-      '<table class="data-table"><thead><tr><th style="width:22%">標籤箱</th><th>用途</th><th style="width:38%">插入的程式碼</th></tr></thead><tbody>';
+      '<table class="data-table"><thead><tr><th style="width:20%">標籤箱</th><th>用途</th><th style="width:36%">插入的程式碼</th><th style="width:96px">教學</th></tr></thead><tbody>';
     Object.keys(TAGS).forEach(function (k) {
       var t = TAGS[k];
       if (t.day !== L.day) return;
-      html += '<tr data-search="' + TT.escapeHtml((t.label + ' ' + t.desc + ' ' + t.snippet).toLowerCase()) + '"><td><code>' + TT.escapeHtml(t.label) + '</code></td><td>' + t.desc +
-        '</td><td><code>' + TT.escapeHtml(t.snippet.replace('|', '').replace(/\n\s*/g, ' ')) + '</code></td></tr>';
+      html += '<tr id="tag-' + k + '" data-search="' + TT.escapeHtml((t.label + ' ' + t.desc + ' ' + t.snippet).toLowerCase()) + '"><td><code>' + TT.escapeHtml(t.label) + '</code></td><td>' + t.desc +
+        '</td><td><code>' + TT.escapeHtml(t.snippet.replace('|', '').replace(/\n\s*/g, ' ')) + '</code></td>' +
+        '<td><button type="button" class="mini hb-demo" data-tag="' + k + '">▶ 範例</button></td></tr>';
     });
     html += '</tbody></table></section>';
   });
@@ -87,6 +88,24 @@ function handbook() {
   }
   input.addEventListener('input', filter);
   filter();
+
+  // 開啟打字機示範 + 閱讀更多
+  wrap.addEventListener('click', function (e) {
+    var b = e.target.closest('.hb-demo');
+    if (b && window.TagPreview) TagPreview.openMore(b.getAttribute('data-tag'));
+  });
+  // 從遊戲中「在標籤圖鑑查看」連過來時，捲到該列並標亮
+  function jump() {
+    var m = location.hash.match(/^#tag-(\w+)$/);
+    if (!m) return;
+    var row = document.getElementById('tag-' + m[1]);
+    if (!row) return;
+    if (window.TagPreview) TagPreview.closeMore();
+    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash');
+  }
+  window.addEventListener('hashchange', jump);
+  setTimeout(jump, 100);
 }
 
 /* Script 8：學習進度頁 — 進度表、徽章、證書、重設與展示模式 */
